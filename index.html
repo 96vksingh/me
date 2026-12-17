@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="nebula">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vishal Singh · 96 · Backend, Cloud &amp; Security Engineer</title>
+  <meta name="description" content="Backend engineer, cloud practitioner and certified ethical hacker. I build the quiet machinery behind products: APIs, containers, clouds and the security that holds them together.">
+  <meta name="theme-color" content="#07060D">
+  <meta property="og:title" content="Vishal Singh · 96">
+  <meta property="og:description" content="Backend · Cloud · Security. Fly through it in 3D.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <!-- The 96 mark: one glyph, twice. Rotate it 180° and it still reads 96. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="markGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop class="s1" offset="0"/>
+        <stop class="s2" offset=".55"/>
+        <stop class="s3" offset="1"/>
+      </linearGradient>
+      <symbol id="mark" viewBox="4 10 56 44">
+        <g fill="none" stroke="url(#markGrad)" stroke-width="5.5" stroke-linecap="round">
+          <circle cx="19" cy="22" r="8.5"/>
+          <path d="M27.5 22V38Q27.5 48 17.5 48"/>
+          <circle cx="45" cy="42" r="8.5"/>
+          <path d="M36.5 42V26Q36.5 16 46.5 16"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#about">Skip to content</a>
+
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <div id="loader" aria-hidden="true">
+    <svg class="loader-mark"><use href="#mark"/></svg>
+    <div class="loader-line"><span></span></div>
+    <p class="mono">assembling 96</p>
+  </div>
+
+  <header class="nav">
+    <a href="#top" class="brand" aria-label="Back to top">
+      <svg class="brand-mark" id="brandMark"><use href="#mark"/></svg>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#stack">Stack</a>
+      <a href="#terminal">Terminal</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="themes" role="radiogroup" aria-label="Colour theme">
+      <button role="radio" data-set-theme="nebula" aria-label="Nebula theme" title="Nebula"></button>
+      <button role="radio" data-set-theme="starlight" aria-label="Starlight theme" title="Starlight"></button>
+      <button role="radio" data-set-theme="aurora" aria-label="Aurora theme" title="Aurora"></button>
+    </div>
+  </header>
+
+  <aside class="hud mono" aria-hidden="true">
+    <div><span class="hud-k">shape</span> <span id="hudShape">logo</span></div>
+    <div><span class="hud-k">particles</span> <span id="hudCount">0</span></div>
+    <div><span class="hud-k">velocity</span> <span id="hudVel">0.00</span> c</div>
+  </aside>
+
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <main id="top">
+
+    <!-- 00 · HERO -->
+    <section class="panel hero" data-shape="logo" data-x="4.7" data-y="0.3" data-my="3.1" data-s="0.95" data-dim="1">
+      <div class="wrap">
+        <p class="eyebrow mono reveal"><span class="dot"></span> 96 · Backend · Cloud · Security</p>
+        <h1 class="hero-title">
+          <span class="line"><span class="split">Vishal</span></span>
+          <span class="line"><span class="split">Singh<em class="serif">.</em></span></span>
+        </h1>
+        <p class="hero-role reveal">
+          I <span class="typed" id="typed">build backends that hold</span><span class="caret"></span>
+        </p>
+        <div class="hero-foot reveal">
+          <a href="#work" class="btn btn-primary"><span>See the work</span><i>→</i></a>
+          <a href="#terminal" class="btn btn-ghost"><span>Open the terminal</span><i class="mono">&gt;_</i></a>
+        </div>
+      </div>
+      <div class="scroll-cue mono" aria-hidden="true"><span></span> scroll to fly</div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Backend</span><b>✦</b><span>Cloud</span><b>✦</b><span>Security</span><b>✦</b><span>Containers</span><b>✦</b><span>APIs</span><b>✦</b><span>Kubernetes</span><b>✦</b><span>Ethical&nbsp;Hacking</span><b>✦</b>
+        <span>Backend</span><b>✦</b><span>Cloud</span><b>✦</b><span>Security</span><b>✦</b><span>Containers</span><b>✦</b><span>APIs</span><b>✦</b><span>Kubernetes</span><b>✦</b><span>Ethical&nbsp;Hacking</span><b>✦</b>
+      </div>
+    </div>
+
+    <!-- 01 · ABOUT -->
+    <section class="panel" id="about" data-shape="sphere" data-x="-3.6" data-y="0" data-s="0.95" data-dim="0.9">
+      <div class="wrap split-right">
+        <div class="col">
+          <p class="kicker mono reveal">01 / About</p>
+          <h2 class="title reveal">Signal over <em class="serif">noise.</em></h2>
+          <p class="lede reveal">
+            I'm a backend developer and cloud practitioner. I like systems that are simple on the surface and solid underneath.
+            I've led engineering as a CTO, built APIs and ML-powered tools, and shipped services in containers across
+            Python, Java, Node.js and Dart.
+          </p>
+          <p class="body reveal">
+            I'm also a certified ethical hacker, so security is part of the design from day one, not a patch added
+            later. Most of my best work happens late at night, when everything is quiet.
+          </p>
+          <dl class="stats reveal">
+            <div><dt class="count" data-to="4">0</dt><dd>products &amp; ventures</dd></div>
+            <div><dt class="count" data-to="12">0</dt><dd>tools in orbit</dd></div>
+            <div><dt>CEH</dt><dd>certified ethical hacker</dd></div>
+            <div><dt>01</dt><dd>international IoT award</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="panel process-panel" data-shape="sphere" data-x="6.2" data-y="2.6" data-my="0" data-s="0.42" data-dim="0.8">
+      <div class="wrap">
+        <p class="kicker mono reveal">How I work</p>
+        <h2 class="title reveal">From a hunch to <em class="serif">production.</em></h2>
+        <ol class="pipeline" id="pipeline">
+          <li><span class="mono">01</span><h3>Understand</h3><p>Requirement analysis. What problem, for whom, and what does done look like?</p></li>
+          <li><span class="mono">02</span><h3>Map</h3><p>Flow analysis and diagrams. Data, edges and failure modes on paper first.</p></li>
+          <li><span class="mono">03</span><h3>Build</h3><p>Clean, boring, well-named code. Boring is a feature in the backend.</p></li>
+          <li><span class="mono">04</span><h3>Break</h3><p>Testing and debugging, with an attacker's mindset.</p></li>
+          <li><span class="mono">05</span><h3>Ship</h3><p>Containerised, deployed and observable. Then iterate.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 02 · WORK -->
+    <section class="panel" id="work" data-shape="galaxy" data-x="0" data-y="0" data-s="1.2" data-dim="0.7">
+      <div class="wrap">
+        <p class="kicker mono reveal">02 / Selected work</p>
+        <h2 class="title reveal">Things I've built <em class="serif">&amp; led.</em></h2>
+
+        <div class="cards">
+          <article class="card reveal">
+            <div class="card-glow"></div>
+            <header><span class="mono idx">/01</span><span class="mono year">2019</span></header>
+            <h3>Pettler</h3>
+            <p class="role mono">CTO · Lead back-end developer</p>
+            <p>A one-stop hub for everything pets: products and services delivered to the doorstep. I owned the
+              technology end to end, from architecture and APIs to infrastructure and the team.</p>
+            <ul class="tags"><li>Leadership</li><li>Architecture</li><li>APIs</li><li>Cloud</li></ul>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-glow"></div>
+            <header><span class="mono idx">/02</span><span class="mono year">2020</span></header>
+            <h3>Blue Knife Solutions</h3>
+            <p class="role mono">Partner · Logic architect · Security consultant</p>
+            <p>A partnership studio for web and software solutions, consultancy and research. I design the logic
+              that holds the projects together and review them for security.</p>
+            <ul class="tags"><li>Security</li><li>Consulting</li><li>Systems design</li></ul>
+            <a class="card-link" href="https://blueknife.tech" target="_blank" rel="noopener">blueknife.tech <i>↗</i></a>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-glow"></div>
+            <header><span class="mono idx">/03</span><span class="mono year">2020</span></header>
+            <h3>Fitway</h3>
+            <p class="role mono">Back-end developer</p>
+            <p>A fitness consultancy platform built around nutrition, diet and workout plans. The front end runs on
+              Flutter for web, backed by services I built.</p>
+            <ul class="tags"><li>Flutter Web</li><li>Dart</li><li>Backend</li></ul>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-glow"></div>
+            <header><span class="mono idx">/04</span><span class="mono year">2019</span></header>
+            <h3>Fledge</h3>
+            <p class="role mono">Developer</p>
+            <p>Upload a picture and get hashtags. Fledge uses machine learning to understand an image and suggests
+              tags that help creators, advertisers and influencers reach a wider audience.</p>
+            <ul class="tags"><li>Python</li><li>Machine learning</li><li>Computer vision</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · STACK -->
+    <section class="panel" id="stack" data-shape="network" data-x="3.0" data-y="0" data-s="1" data-dim="1">
+      <div class="wrap">
+        <div class="col narrow">
+          <p class="kicker mono reveal">03 / Stack</p>
+          <h2 class="title reveal">A constellation <em class="serif">of tools.</em></h2>
+          <p class="body reveal">Every tool is a star. Data flows along the lines between them. Hover over a name to find it in the sky.</p>
+          <div class="stack-groups reveal">
+            <div>
+              <h4 class="mono">Languages</h4>
+              <ul>
+                <li data-node="0">Python</li><li data-node="1">Java</li><li data-node="2">JavaScript</li>
+                <li data-node="3">Node.js</li><li data-node="8">C / C++</li><li data-node="9">Dart · Flutter</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="mono">Infra &amp; cloud</h4>
+              <ul>
+                <li data-node="4">Docker</li><li data-node="5">Kubernetes</li><li data-node="6">Google Cloud</li><li data-node="7">Linux · Shell</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="mono">Craft</h4>
+              <ul>
+                <li data-node="10">Git</li><li data-node="11">Security · CEH</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · RECOGNITION -->
+    <section class="panel" id="recognition" data-shape="helix" data-x="3.6" data-y="0" data-s="1" data-dim="0.95">
+      <div class="wrap">
+        <div class="col">
+          <p class="kicker mono reveal">04 / Recognition</p>
+          <h2 class="title reveal">Proof of <em class="serif">work.</em></h2>
+          <ul class="ledger">
+            <li class="reveal"><span class="mono tag-k">cert</span><div><h3>Certified Ethical Hacker</h3><p>EC-Council</p></div></li>
+            <li class="reveal"><span class="mono tag-k">cert</span><div><h3>GCP Essentials</h3><p>Google Cloud · Qwiklabs</p></div></li>
+            <li class="reveal"><span class="mono tag-k">cert</span><div><h3>Hands-on Workshop on IoT</h3><p>Breadware</p></div></li>
+            <li class="reveal"><span class="mono tag-k award">award</span><div><h3>International IoT Design Contest</h3><p>WIZnet · prize-winning team of three</p></div></li>
+            <li class="reveal"><span class="mono tag-k award">award</span><div><h3>2nd place, Tag Coding</h3><p>Techleons 2018</p></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · TERMINAL -->
+    <section class="panel" id="terminal" data-shape="sphere" data-x="0" data-y="-0.4" data-s="1.5" data-dim="0.35">
+      <div class="wrap">
+        <p class="kicker mono reveal">05 / Terminal</p>
+        <h2 class="title reveal">Don't scroll. <em class="serif">Type.</em></h2>
+        <p class="body reveal">A real (tiny) shell. Try <code>help</code>, <code>morph galaxy</code>, <code>theme aurora</code> or <code>warp</code>.</p>
+        <div class="term reveal" id="term">
+          <div class="term-bar">
+            <i></i><i></i><i></i>
+            <span class="mono">guest@96 — zsh</span>
+          </div>
+          <div class="term-body mono" id="termBody" aria-live="polite"></div>
+          <form class="term-input mono" id="termForm" autocomplete="off">
+            <label for="termIn"><span class="ps1">guest@96</span><span class="ps2">~ $</span></label>
+            <input id="termIn" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal command">
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · CONTACT -->
+    <section class="panel contact" id="contact" data-shape="logo" data-x="0" data-y="3.6" data-my="3.7" data-s="0.4" data-dim="1">
+      <div class="wrap center">
+        <p class="kicker mono reveal">06 / Contact</p>
+        <h2 class="mega reveal">Let's build something <em class="serif">that holds.</em></h2>
+        <div class="contact-links reveal">
+          <a class="btn btn-primary" href="mailto:96vksingh@duck.com"><span>96vksingh@duck.com</span><i>→</i></a>
+          <a class="btn btn-ghost" href="https://github.com/96vksingh" target="_blank" rel="noopener"><span>GitHub</span><i>↗</i></a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/96vksingh" target="_blank" rel="noopener"><span>LinkedIn</span><i>↗</i></a>
+        </div>
+      </div>
+      <footer class="foot mono">
+        <span>© <span id="year">2026</span> Vishal Singh · 96</span>
+        <span>Hand-built with Three.js &amp; custom shaders · no frameworks</span>
+        <span class="hint">psst: try the konami code</span>
+      </footer>
+    </section>
+  </main>
+
+  <noscript><style>#loader{display:none}.reveal,.split{opacity:1!important;transform:none!important}</style></noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
