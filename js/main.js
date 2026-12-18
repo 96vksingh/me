@@ -69,9 +69,10 @@ $$('.split').forEach((el) => {
 
 const ROLES = [
   'build backends that hold',
-  'ship services to the cloud',
+  'run serverless pipelines on GCP & AWS',
+  'make slow APIs fast',
+  'map risk with Earth Engine',
   'break things, ethically',
-  'design systems end to end',
   'do my best work after midnight',
 ];
 function typeRoles() {
@@ -263,8 +264,8 @@ const NEOFETCH = () => {
   const info = [
     `<span class="hi">guest</span>@<span class="hi">96</span>`,
     `<span class="ok">role</span>     backend · cloud · security`,
-    `<span class="ok">shell</span>    zsh, docker, kubectl`,
-    `<span class="ok">langs</span>    python java js node dart c++`,
+    `<span class="ok">cloud</span>    gcp, aws · serverless`,
+    `<span class="ok">langs</span>    python, node.js, sql, shell`,
     `<span class="ok">uptime</span>   mostly nocturnal`,
   ].join('\n');
   return `<div class="nf"><div class="nf-art">${art}</div><div>${info}</div></div>`;
@@ -285,17 +286,18 @@ const COMMANDS = {
     '  <span class="ok">neofetch</span>        system info',
     '  <span class="ok">clear</span>           wipe the screen',
   ].join('\n'),
-  whoami: () => 'Vishal Singh, a.k.a. 96.\nBackend developer, cloud practitioner and certified ethical hacker.\nI build the quiet machinery behind products: APIs, containers, clouds,\nand the security that holds them together.',
+  whoami: () => 'Vishal Singh, a.k.a. 96.\nBackend engineer, 6+ years. Python and Node.js on GCP and AWS.\nServerless, event-driven, search and geospatial.\nAWS Certified Developer and Certified Ethical Hacker.',
   work: () => [
-    '<span class="hi">01</span>  Pettler               CTO · lead back-end          2019',
-    '<span class="hi">02</span>  Blue Knife Solutions  partner · security           2020',
-    '<span class="hi">03</span>  Fitway                back-end developer           2020',
-    '<span class="hi">04</span>  Fledge                ML hashtag generator         2019',
+    '<span class="hi">01</span>  climate-risk intelligence platform   serverless · earth engine   2024→',
+    '<span class="hi">02</span>  workplace occupancy analytics        python · aws               2022–23',
+    '<span class="hi">03</span>  commerce &amp; payments backends        node.js · gcp              2020–22',
+    '<span class="hi">04</span>  travel back-office automation        django · aws',
+    '<span class="hi">05</span>  fledge: image → hashtags             tensorflow · vision api',
     '',
     'scroll up to <a href="#work">#work</a> for the details.',
   ].join('\n'),
-  stack: () => 'languages   python · java · javascript · node.js · c/c++ · dart\ninfra       docker · kubernetes · google cloud · linux/shell\ncraft       git · security (CEH)\n\ntip: <span class="ok">morph network</span> to see them as a constellation.',
-  certs: () => '<span class="ok">cert</span>   Certified Ethical Hacker            EC-Council\n<span class="ok">cert</span>   GCP Essentials                      Qwiklabs\n<span class="ok">cert</span>   Hands-on Workshop on IoT            Breadware\n<span class="hi">award</span>  International IoT Design Contest    WIZnet\n<span class="hi">award</span>  2nd place, Tag Coding               Techleons 2018',
+  stack: () => 'languages   python · javascript · node.js · sql · shell\nframeworks  django · flask · express · react · next.js\ndata        postgresql · mysql · firestore · dynamodb · redis · elasticsearch\ncloud       gcp (cloud run, functions, tasks, pub/sub, earth engine)\n            aws (lambda, sns, dynamodb, cloudwatch)\ndelivery    docker · jenkins · github actions · nginx · sentry · kibana\n\ntip: <span class="ok">morph network</span> to see them as a constellation.',
+  certs: () => '<span class="ok">cert</span>   AWS Certified Developer – Associate   Amazon Web Services\n<span class="ok">cert</span>   AWS Certified Cloud Practitioner      Amazon Web Services\n<span class="ok">cert</span>   Certified Ethical Hacker v10          EC-Council\n<span class="hi">award</span>  International IoT Design Contest      WIZnet\n<span class="hi">award</span>  2nd place, Tag Coding                 Techleons 2018',
   contact: () => `email     <a href="mailto:${EMAIL}">${EMAIL}</a>\ngithub    <a href="https://github.com/96vksingh" target="_blank" rel="noopener">github.com/96vksingh</a>\nlinkedin  <a href="https://linkedin.com/in/96vksingh" target="_blank" rel="noopener">linkedin.com/in/96vksingh</a>`,
   theme: (arg) => {
     if (!arg) return `current theme: <span class="hi">${document.documentElement.dataset.theme}</span>\nusage: theme ${THEMES.join(' | ')}`;

@@ -9,22 +9,27 @@ import * as THREE from 'three';
 export const SHAPES = ['logo', 'sphere', 'galaxy', 'network', 'helix'];
 
 export const NODES = [
-  { name: 'Python',         p: [-2.3,  1.7,  0.4] },
-  { name: 'Java',           p: [-3.3,  0.1, -0.3] },
-  { name: 'JavaScript',     p: [ 0.5,  2.8,  0.2] },
-  { name: 'Node.js',        p: [ 1.6,  1.3,  0.7] },
-  { name: 'Docker',         p: [-0.5,  0.4,  0.6] },
-  { name: 'Kubernetes',     p: [ 1.0, -0.8, -0.2] },
-  { name: 'Google Cloud',   p: [ 3.0, -1.6,  0.3] },
-  { name: 'Linux · Shell',  p: [-1.5, -1.3,  0.2] },
-  { name: 'C / C++',        p: [-3.1, -2.2, -0.5] },
-  { name: 'Dart · Flutter', p: [ 3.1,  2.4, -0.4] },
-  { name: 'Git',            p: [-0.4, -2.9,  0.5] },
-  { name: 'Security · CEH', p: [ 1.9, -3.0, -0.3] },
+  { name: 'Python',           p: [-2.0,  1.2,  0.4] },
+  { name: 'Django',           p: [-3.3,  2.4, -0.2] },
+  { name: 'Flask',            p: [-3.5,  0.2,  0.1] },
+  { name: 'Node.js',          p: [-0.5,  2.6,  0.3] },
+  { name: 'React · Next.js',  p: [ 1.1,  3.2, -0.3] },
+  { name: 'PostgreSQL',       p: [-2.5, -1.2,  0.3] },
+  { name: 'Firestore',        p: [ 0.5,  1.1,  0.6] },
+  { name: 'Redis',            p: [-1.0, -0.3, -0.3] },
+  { name: 'Elasticsearch',    p: [-3.0, -2.7, -0.2] },
+  { name: 'Google Cloud',     p: [ 2.4,  1.7,  0.2] },
+  { name: 'AWS',              p: [ 1.5, -1.6,  0.4] },
+  { name: 'Docker',           p: [ 0.4, -0.4,  0.2] },
+  { name: 'Jenkins · CI/CD',  p: [ 3.4, -0.3, -0.3] },
+  { name: 'Pub/Sub · events', p: [ 3.3,  3.0,  0.0] },
+  { name: 'Linux · Shell',    p: [-0.6, -2.5,  0.5] },
+  { name: 'Security · CEH',   p: [ 2.4, -3.0, -0.2] },
 ];
 const EDGES = [
-  [0, 1], [1, 8], [8, 7], [0, 4], [2, 3], [2, 9], [3, 9], [3, 4], [4, 5],
-  [4, 7], [5, 6], [7, 10], [10, 11], [6, 11], [5, 11], [2, 0],
+  [0, 1], [0, 2], [0, 3], [0, 7], [1, 5], [2, 5], [5, 8], [7, 11],
+  [3, 4], [3, 6], [6, 9], [9, 13], [4, 9], [11, 12], [11, 10], [10, 12],
+  [9, 12], [10, 15], [14, 15], [14, 11], [8, 14], [6, 11],
 ];
 
 // ---------------------------------------------------------------- GLSL bits
